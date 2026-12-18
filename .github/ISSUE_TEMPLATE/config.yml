@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Core gopass CLI & Library Issues
+    url: https://github.com/gopasspw/gopass/issues
+    about: Bugs specific to the gopass CLI, store format, or core backends belong in gopasspw/gopass.
+  - name: Community Slack
+    url: https://join.slack.com/t/gopassworkspace/shared_invite/zt-17jl74b5x-U1OUW4ts4AQ7eAf2V4QaaQ
+    about: Ask usage questions and discuss gopass with the community.

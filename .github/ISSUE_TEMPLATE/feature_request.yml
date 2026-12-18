@@ -1,0 +1,33 @@
+name: Feature Request
+description: Suggest an improvement or new capability for gopass-gui
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before proposing a feature, please note our core security design boundaries:
+        - Pure Go + Fyne native widgets only (no WebView / Electron / JS).
+        - No OS keystroke auto-type (browser autofill stays in `gopassbridge` / `gopass-jsonapi`).
+        - No unsolicited network calls (no favicon fetching, telemetry, or background update checks).
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What workflow or pain point does this solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the behavior or UI change you have in mind.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: Have you considered other approaches or existing CLI/UI workflows?

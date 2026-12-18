@@ -1,0 +1,55 @@
+# Built binaries
+/gopass-gui
+/gopass-gui.exe
+gopass-gui-*-*
+
+# Local multi-repo Go workspace (never commit)
+/go.work
+/go.work.sum
+
+# Coverage & profiling
+coverage.out
+coverage-all.*
+*.out
+*.prof
+*.test
+
+# Compiled objects & CGo intermediates
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+_obj/
+_test/
+*.cgo1.go
+*.cgo2.go
+_cgo_defun.go
+_cgo_gotypes.go
+_cgo_export.*
+_testmain.go
+
+# Packaging & release artifacts
+/dist/
+/releases/
+/build/
+*.deb
+*.rpm
+*.dmg
+*.msi
+*.app/
+*.flatpak
+.flatpak-builder/
+*.tar.gz
+*.tar.bz2
+*.zip
+
+# Editor & OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+/.env

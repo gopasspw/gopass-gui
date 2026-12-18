@@ -1,0 +1,80 @@
+# WinGet multi-file manifest template (schema 1.10.0) for Gopass.GopassGUI.
+#
+# When submitting a release to microsoft/winget-pkgs, split the three YAML
+# documents below into:
+#   manifests/g/Gopass/GopassGUI/<VERSION>/Gopass.GopassGUI.yaml
+#   manifests/g/Gopass/GopassGUI/<VERSION>/Gopass.GopassGUI.installer.yaml
+#   manifests/g/Gopass/GopassGUI/<VERSION>/Gopass.GopassGUI.locale.en-US.yaml
+#
+# Replace __VERSION__, __SHA256_X64__, __SHA256_ARM64__, __PRODUCT_CODE_X64__,
+# and __PRODUCT_CODE_ARM64__ with the published release values (or use
+# `wingetcreate update` against the GitHub Release MSI URLs).
+---
+# File: Gopass.GopassGUI.yaml
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.version.1.10.0.schema.json
+PackageIdentifier: Gopass.GopassGUI
+PackageVersion: __VERSION__
+DefaultLocale: en-US
+ManifestType: version
+ManifestVersion: 1.10.0
+---
+# File: Gopass.GopassGUI.installer.yaml
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.10.0.schema.json
+PackageIdentifier: Gopass.GopassGUI
+PackageVersion: __VERSION__
+InstallerType: msi
+Scope: user
+UpgradeBehavior: install
+Commands:
+  - gopass-gui
+AppsAndFeaturesEntries:
+  - DisplayName: gopass
+    Publisher: Gopass Authors
+    UpgradeCode: '{8B4D7E12-3F9A-4C61-9D2E-5A8B7C4E1F09}'
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/gopasspw/gopass-gui/releases/download/v__VERSION__/gopass-gui-__VERSION__-windows-amd64.msi
+    InstallerSha256: __SHA256_X64__
+    ProductCode: '__PRODUCT_CODE_X64__'
+  - Architecture: arm64
+    InstallerUrl: https://github.com/gopasspw/gopass-gui/releases/download/v__VERSION__/gopass-gui-__VERSION__-windows-arm64.msi
+    InstallerSha256: __SHA256_ARM64__
+    ProductCode: '__PRODUCT_CODE_ARM64__'
+ManifestType: installer
+ManifestVersion: 1.10.0
+---
+# File: Gopass.GopassGUI.locale.en-US.yaml
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.10.0.schema.json
+PackageIdentifier: Gopass.GopassGUI
+PackageVersion: __VERSION__
+PackageLocale: en-US
+Publisher: Gopass Authors
+PublisherUrl: https://www.gopass.pw/
+PublisherSupportUrl: https://github.com/gopasspw/gopass-gui/issues
+Author: Gopass Authors
+PackageName: gopass
+PackageUrl: https://github.com/gopasspw/gopass-gui
+License: MIT
+LicenseUrl: https://github.com/gopasspw/gopass-gui/blob/master/LICENSE
+Copyright: Copyright (c) Gopass Authors
+ShortDescription: Official cross-platform desktop GUI for the gopass password manager
+Description: >-
+  gopass-gui is the official cross-platform desktop GUI for gopass, built in
+  100% Go with Fyne. It renders secrets with native widgets (zero WebView or
+  JavaScript surface), reuses existing gpg-agent and age-agent sessions, copies
+  secrets via concealed auto-clearing clipboard, supports multi-mount Git sync
+  with fail-closed security confirmations, and includes an offline gopass pair
+  QR wizard.
+Moniker: gopass-gui
+Tags:
+  - age
+  - gopass
+  - gpg
+  - pass
+  - passkey
+  - password-manager
+  - security
+  - totp
+ReleaseNotesUrl: https://github.com/gopasspw/gopass-gui/releases/tag/v__VERSION__
+ManifestType: defaultLocale
+ManifestVersion: 1.10.0

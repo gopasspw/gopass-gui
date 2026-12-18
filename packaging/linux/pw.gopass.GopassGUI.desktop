@@ -1,0 +1,18 @@
+[Desktop Entry]
+Version=1.5
+Type=Application
+Name=gopass
+GenericName=Password Manager
+Comment=Cross-platform desktop password manager for gopass
+Exec=gopass-gui
+Icon=pw.gopass.GopassGUI
+Terminal=false
+Categories=System;Security;
+Keywords=password;passwords;vault;secret;secrets;pass;gpg;age;totp;otp;passkey;
+StartupNotify=true
+StartupWMClass=pw.gopass.GopassGUI
+Actions=quick-search;
+
+[Desktop Action quick-search]
+Name=Quick Search
+Exec=gopass-gui --quick

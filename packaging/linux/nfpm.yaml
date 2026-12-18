@@ -1,0 +1,89 @@
+# nFPM packaging specification for Linux .deb and .rpm packages.
+#
+# Build example (after `make build` produces ./gopass-gui):
+#   VERSION=0.1.0 ARCH=amd64 \
+#     nfpm package --config packaging/linux/nfpm.yaml --packager deb --target dist/
+#   VERSION=0.1.0 ARCH=amd64 \
+#     nfpm package --config packaging/linux/nfpm.yaml --packager rpm --target dist/
+name: gopass-gui
+arch: "${ARCH}"
+platform: linux
+version: "${VERSION}"
+release: 1
+section: utils
+priority: optional
+maintainer: "Gopass Authors <gopass@gopass.pw>"
+vendor: Gopass Authors
+homepage: "https://www.gopass.pw"
+license: MIT
+description: |
+  Official cross-platform desktop GUI for the gopass password manager.
+  Built in 100% Go with Fyne — zero WebView, zero JavaScript, zero telemetry.
+  Reuses existing gpg-agent and age-agent sessions with concealed clipboard
+  auto-clear, live TOTP codes, fail-closed security confirmations, and auto-lock.
+
+contents:
+  - src: ./gopass-gui
+    dst: /usr/bin/gopass-gui
+    file_info:
+      mode: 0755
+  - src: packaging/linux/pw.gopass.GopassGUI.desktop
+    dst: /usr/share/applications/pw.gopass.GopassGUI.desktop
+    file_info:
+      mode: 0644
+  - src: packaging/linux/pw.gopass.GopassGUI.metainfo.xml
+    dst: /usr/share/metainfo/pw.gopass.GopassGUI.metainfo.xml
+    file_info:
+      mode: 0644
+  - src: packaging/linux/pw.gopass.GopassGUI.svg
+    dst: /usr/share/icons/hicolor/scalable/apps/pw.gopass.GopassGUI.svg
+    file_info:
+      mode: 0644
+  - src: packaging/linux/pw.gopass.GopassGUI.png
+    dst: /usr/share/icons/hicolor/512x512/apps/pw.gopass.GopassGUI.png
+    file_info:
+      mode: 0644
+  - src: LICENSE
+    dst: /usr/share/doc/gopass-gui/copyright
+    packager: deb
+    file_info:
+      mode: 0644
+  - src: LICENSE
+    dst: /usr/share/licenses/gopass-gui/LICENSE
+    packager: rpm
+    file_info:
+      mode: 0644
+
+overrides:
+  deb:
+    depends:
+      - libgl1
+      - libx11-6
+      - libxcursor1
+      - libxrandr2
+      - libxinerama1
+      - libxi6
+      - libxxf86vm1
+      - libxkbcommon0
+    recommends:
+      - gopass
+      - git
+      - gnupg
+      - wl-clipboard | xclip
+  rpm:
+    depends:
+      - mesa-libGL
+      - libX11
+      - libXcursor
+      - libXrandr
+      - libXinerama
+      - libXi
+      - libXxf86vm
+      - libxkbcommon
+    recommends:
+      - gopass
+      - git
+      - gnupg2
+
+rpm:
+  group: Applications/System

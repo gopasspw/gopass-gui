@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>pw.gopass.GopassGUI</id>
+
+  <name>gopass</name>
+  <summary>Desktop password manager for gopass</summary>
+
+  <developer id="pw.gopass">
+    <name>Gopass Authors</name>
+  </developer>
+
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+
+  <launchable type="desktop-id">pw.gopass.GopassGUI.desktop</launchable>
+
+  <description>
+    <p>
+      The official cross-platform desktop interface for the gopass password
+      manager. Built in pure Go with Fyne, it renders secrets using native
+      widgets with zero WebView, browser engine, or JavaScript surface.
+    </p>
+    <p>
+      It embeds the gopass core library in-process and reuses your existing
+      gpg-agent and age-agent sessions without opening local network ports or
+      background IPC servers.
+    </p>
+    <ul>
+      <li>Multi-mount GPG and age password stores with Git synchronization and side-by-side conflict resolution</li>
+      <li>Masked secret viewing honoring show.safecontent, additive show.hidden-keys, and core.readonly policies</li>
+      <li>Live TOTP codes, inline password generator, structured and raw YAML secret editing, and revision history</li>
+      <li>Concealed clipboard copying with Argon2id-verified auto-clear and detached --unclip handoff</li>
+      <li>Keyboard-first --quick launcher, opt-in system tray, and automatic locking on idle, screen lock, or sleep</li>
+      <li>Fail-closed security modals for recipients.check hash pinning, public key imports, and SSH host-key verification</li>
+      <li>Offline gopass pair QR wizard for provisioning mobile devices without cameras or relay servers</li>
+      <li>Zero telemetry, zero unsolicited network calls, and zero OS keystroke auto-type privileges</li>
+    </ul>
+    <p>
+      Warning: gopass-gui is currently experimental, has not undergone a security
+      review, and may change in any way. Report all issues as regular GitHub
+      issues.
+    </p>
+  </description>
+
+  <url type="homepage">https://www.gopass.pw/</url>
+  <url type="bugtracker">https://github.com/gopasspw/gopass-gui/issues</url>
+  <url type="vcs-browser">https://github.com/gopasspw/gopass-gui</url>
+  <url type="help">https://github.com/gopasspw/gopass-gui#readme</url>
+
+  <screenshots>
+    <screenshot type="default">
+      <caption>Main vault window in light mode with multi-mount tree, masked password, live TOTP code, and notes</caption>
+      <image type="source" width="1450" height="975">https://raw.githubusercontent.com/gopasspw/gopass-gui/master/docs/screenshots/vault-light.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Main vault window in dark mode</caption>
+      <image type="source" width="1450" height="975">https://raw.githubusercontent.com/gopasspw/gopass-gui/master/docs/screenshots/vault-dark.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Keyboard-first quick-search picker (--quick)</caption>
+      <image type="source" width="930" height="600">https://raw.githubusercontent.com/gopasspw/gopass-gui/master/docs/screenshots/quick-search.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Offline gopass pair QR wizard for provisioning mobile devices</caption>
+      <image type="source" width="1450" height="975">https://raw.githubusercontent.com/gopasspw/gopass-gui/master/docs/screenshots/pair-wizard.png</image>
+    </screenshot>
+  </screenshots>
+
+  <branding>
+    <color type="primary" scheme_preference="light">#6bd7e5</color>
+    <color type="primary" scheme_preference="dark">#235966</color>
+  </branding>
+
+  <content_rating type="oars-1.1" />
+
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <internet>offline-only</internet>
+  </supports>
+
+  <recommends>
+    <display_length compare="ge">768</display_length>
+  </recommends>
+
+  <provides>
+    <binary>gopass-gui</binary>
+  </provides>
+
+  <keywords>
+    <keyword>password</keyword>
+    <keyword>vault</keyword>
+    <keyword>gopass</keyword>
+    <keyword>pass</keyword>
+    <keyword>gpg</keyword>
+    <keyword>age</keyword>
+    <keyword>totp</keyword>
+    <keyword>passkey</keyword>
+  </keywords>
+
+  <releases>
+    <release version="0.1.0" date="2026-12-22">
+      <description>
+        <p>Experimental initial desktop release of gopass-gui (not yet security reviewed) with multi-mount vault browsing, secret editing, live TOTP, fail-closed security modals, quick-search picker, auto-lock, and offline gopass pair QR wizard.</p>
+      </description>
+    </release>
+  </releases>
+</component>

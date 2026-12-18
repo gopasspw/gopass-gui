@@ -1,0 +1,108 @@
+# Flathub-compatible Flatpak manifest for gopass-gui (pw.gopass.GopassGUI).
+#
+# Security posture (TB-1 / TB-2 / TB-4 / TB-5):
+#   - Wayland-first with X11 fallback; no broad --filesystem=home or --filesystem=host.
+#   - Zero unsolicited network access: --share=network is intentionally NOT granted
+#     by default. Users who want in-app Git remote sync or explicit user-triggered
+#     HIBP checks can opt in via:
+#       flatpak override --user --share=network pw.gopass.GopassGUI
+#   - No ~/.ssh or --socket=ssh-auth access by default.
+#   - Explicit, minimal socket and store permissions for gpg-agent and age-agent only.
+#
+# Offline Flathub build note:
+#   Flathub builds run without network access. Before submitting a release to
+#   Flathub, replace the source tag/commit below and provide vendored Go modules
+#   (e.g., generated via flatpak-go-mod into go-mod-sources.json or a release
+#   source tarball containing vendor/) so `go build -mod=vendor` builds offline.
+id: pw.gopass.GopassGUI
+runtime: org.freedesktop.Platform
+runtime-version: '24.08'
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.golang
+command: gopass-gui
+
+finish-args:
+  # Native Wayland display and clipboard support (preferred).
+  - --socket=wayland
+  # X11 fallback when Wayland is unavailable (never exposed under Wayland).
+  - --socket=fallback-x11
+  # Required for X11 MIT-SHM rendering when running under fallback-x11.
+  - --share=ipc
+  # OpenGL hardware acceleration required by Fyne.
+  - --device=dri
+
+  # --- Minimal crypto agent sockets (explicitly scoped) ---
+  # Host gpg-agent socket ($XDG_RUNTIME_DIR/gnupg/S.gpg-agent).
+  # Read-only mount still permits connect(2) on the Unix domain socket while
+  # preventing file creation or modification inside the runtime directory.
+  - --filesystem=xdg-run/gnupg:ro
+  # Host gopass-age-agent socket ($XDG_RUNTIME_DIR/gopass/gopass-age-agent.sock)
+  # and detached --unclip PID/token coordination directory. The host age-agent
+  # enforces 0700/0600 permissions and SO_PEERCRED same-UID verification.
+  - --filesystem=xdg-run/gopass
+
+  # --- Minimal gopass store & keyring paths (no --filesystem=home/host) ---
+  # Shared gopass configuration, recipients.check v2 pins, and age keyring.
+  - --filesystem=xdg-config/gopass
+  # Shared gopass password stores (~/.local/share/gopass).
+  - --filesystem=xdg-data/gopass
+  # Read-only GPG public keyring and trustdb for recipient verification; private
+  # key operations remain delegated to host gpg-agent via xdg-run/gnupg:ro.
+  - --filesystem=~/.gnupg:ro
+
+  # --- Desktop session integration (auto-lock & opt-in tray) ---
+  # Systemd-logind Session.Lock and PrepareForSleep signals for OS auto-lock.
+  - --system-talk-name=org.freedesktop.login1
+  # Desktop ScreenSaver ActiveChanged signals for OS screen-lock auto-lock.
+  - --talk-name=org.freedesktop.ScreenSaver
+  - --talk-name=org.gnome.ScreenSaver
+  # Opt-in system tray menu (gui.tray user-only preference, disabled by default).
+  - --talk-name=org.kde.StatusNotifierWatcher
+
+modules:
+  - name: gopass-gui
+    buildsystem: simple
+    build-options:
+      append-path: /usr/lib/sdk/golang/bin
+      env:
+        CGO_ENABLED: '1'
+        GO111MODULE: 'on'
+        GOPROXY: 'off'
+    build-commands:
+      - |
+        VERSION="${FLATPAK_BUILDER_APP_VERSION:-0.1.0}"
+        COMMIT="${FLATPAK_BUILDER_COMMIT:-flatpak}"
+        DATE="$(date -u -d "@${SOURCE_DATE_EPOCH:-0}" '+%FT%T%z' 2>/dev/null || date -u '+%FT%T%z')"
+        go build -mod=vendor -trimpath \
+          -ldflags="-s -w -X main.version=${VERSION} -X main.commit=${COMMIT} -X main.date=${DATE}" \
+          -o gopass-gui ./cmd/gopass-gui
+      # Install real binary under /app/libexec so os.Executable() resolves to the
+      # compiled binary directly for detached --unclip handoff without re-running
+      # the launcher wrapper.
+      - install -Dm755 gopass-gui /app/libexec/gopass-gui
+      - |
+        install -Dm755 /dev/stdin /app/bin/gopass-gui <<'EOF'
+        #!/bin/sh
+        # Use host ~/.config/gopass/config exposed by --filesystem=xdg-config/gopass
+        # while keeping Fyne's non-secret UI preferences isolated in the Flatpak
+        # sandbox ($XDG_CONFIG_HOME/fyne).
+        if [ -z "${GOPASS_CONFIG:-}" ] && [ -d "${HOME}/.config/gopass" ]; then
+          export GOPASS_CONFIG="${HOME}/.config/gopass/config"
+        fi
+        exec /app/libexec/gopass-gui "$@"
+        EOF
+      - install -Dm644 packaging/linux/pw.gopass.GopassGUI.desktop /app/share/applications/pw.gopass.GopassGUI.desktop
+      - install -Dm644 packaging/linux/pw.gopass.GopassGUI.metainfo.xml /app/share/metainfo/pw.gopass.GopassGUI.metainfo.xml
+      - install -Dm644 packaging/linux/pw.gopass.GopassGUI.svg /app/share/icons/hicolor/scalable/apps/pw.gopass.GopassGUI.svg
+      - install -Dm644 packaging/linux/pw.gopass.GopassGUI.png /app/share/icons/hicolor/512x512/apps/pw.gopass.GopassGUI.png
+      - install -Dm644 LICENSE /app/share/licenses/pw.gopass.GopassGUI/LICENSE
+    sources:
+      # For Flathub releases, pin the exact release tag and commit SHA and attach
+      # vendored Go module sources (e.g., generated via flatpak-go-mod).
+      - type: git
+        url: https://github.com/gopasspw/gopass-gui.git
+        tag: v0.1.0
+        commit: 0000000000000000000000000000000000000000
+      # Include offline vendored Go module sources when building on Flathub:
+      # - go-mod-sources.json
